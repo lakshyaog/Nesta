@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +9,9 @@ import { VideoPreview } from "@/components/video-preview";
 import { Amenities } from "@/components/amenities";
 import { BookVisitButton } from "@/components/message-modal";
 import { CallbackForm } from "@/components/callback-form";
+import { JsonLd } from "@/components/json-ld";
+import { PHONE_E164 } from "@/lib/contact";
+import { SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return RESIDENCES.map((r) => ({ slug: r.slug }));
@@ -15,16 +19,30 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/residence/[slug]">) {
+}: PageProps<"/residence/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const r = RESIDENCES.find((x) => x.slug === slug);
-  if (!r) return { title: "Residence not found" };
+  if (!r) return { title: "Residence not found", robots: { index: false } };
+  const path = `/residence/${r.slug}`;
   return {
-    title: { absolute: r.name },
-    description: r.description,
-    openGraph: r.image
-      ? { title: r.name, description: r.description, images: [r.image] }
-      : undefined,
+    title: { absolute: r.seoTitle },
+    description: r.seoDescription,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      url: path,
+      title: r.seoTitle,
+      description: r.seoDescription,
+      images: r.image
+        ? [{ url: r.image, alt: `${r.name} - ${r.area}, Greater Noida` }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: r.seoTitle,
+      description: r.seoDescription,
+      images: r.image ? [r.image] : undefined,
+    },
   };
 }
 
@@ -56,8 +74,44 @@ async function ResidenceContent({
 
   const others = RESIDENCES.filter((x) => x.slug !== r.slug);
 
+  const url = `${SITE_URL}/residence/${r.slug}`;
+  const lodgingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "@id": `${url}#lodging`,
+    name: r.name,
+    description: r.seoDescription,
+    url,
+    image: [r.image, ...(r.gallery ?? [])]
+      .filter((x): x is string => Boolean(x))
+      .slice(0, 6)
+      .map((x) => `${SITE_URL}${x}`),
+    telephone: PHONE_E164,
+    parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: r.location,
+      addressLocality: "Greater Noida",
+      addressRegion: "Uttar Pradesh",
+      addressCountry: "IN",
+    },
+    areaServed: `${r.area}, Greater Noida`,
+    amenityFeature: ["Furnished rooms", "WiFi", "Housekeeping"].map((n) => ({
+      "@type": "LocationFeatureSpecification",
+      name: n,
+      value: true,
+    })),
+  };
+
   return (
     <div className="relative flex flex-1 flex-col">
+      <JsonLd data={lodgingJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: r.name, path: `/residence/${r.slug}` },
+        ])}
+      />
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-deep via-ink to-background text-white">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-blue/30 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 lg:grid-cols-[1.4fr_1fr]">
@@ -127,8 +181,7 @@ async function ResidenceContent({
           {r.image && (
             <Image
               src={r.image}
-              alt=""
-              aria-hidden="true"
+              alt={`${r.name} - fully furnished PG at ${r.area}, Greater Noida`}
               fill
               sizes="(min-width: 1152px) 1100px, 100vw"
               className="-z-20 object-cover object-[50%_55%]"

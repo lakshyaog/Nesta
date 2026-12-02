@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,10 +15,12 @@ import { BookVisitButton } from "@/components/message-modal";
 import { HoverExpand, type ExpandImage } from "@/components/ui/expand-on-hover";
 import { EMAIL, whatsappLink } from "@/lib/contact";
 
-export const metadata = {
-  title: "About",
+export const metadata: Metadata = {
+  title: "About Nestaliving - Furnished PG in Greater Noida",
   description:
-    "Comfortable, fully furnished PG stays at Jagat Farm and Alpha. Learn about Nestaliving and our residences.",
+    "Learn about Nestaliving: comfortable, fully furnished PG and co-living residences at Jagat Farm and Alpha, Greater Noida.",
+  alternates: { canonical: "/about" },
+  openGraph: { url: "/about" },
 };
 
 const label =

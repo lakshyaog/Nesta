@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { BentoCard } from "@/components/ui/bento";
 import { PageHero } from "@/components/page-hero";
@@ -6,12 +7,18 @@ import { HoverVideoImage } from "@/components/hover-video-image";
 import { whatsappLink } from "@/lib/contact";
 import { RESIDENCES } from "@/data/residences";
 
+// "/" renders this same page; point search engines at "/" to avoid duplicates.
+export const metadata: Metadata = {
+  title: { absolute: "Nestaliving - Furnished PG in Greater Noida | Experience Home" },
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <PageHero
         crumb="Home · Our Residences"
-        title="Our homes"
+        title="Furnished PG homes in Greater Noida"
         text={`${RESIDENCES.length} residences designed to feel like home.`}
       />
 

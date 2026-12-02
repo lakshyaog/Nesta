@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,10 +26,12 @@ import {
   whatsappLink,
 } from "@/lib/contact";
 
-export const metadata = {
-  title: "Contact",
+export const metadata: Metadata = {
+  title: "Contact & Book a Visit",
   description:
-    "Enquire or book a visit at Nestaliving. Message us on WhatsApp, email, or Instagram.",
+    "Enquire or book a visit at a Nestaliving PG in Greater Noida. Message us on WhatsApp, call, email, or Instagram.",
+  alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact" },
 };
 
 const label =
