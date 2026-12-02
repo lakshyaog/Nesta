@@ -8,11 +8,19 @@ export type Residence = {
   image?: string;
   video?: string;
   gallery?: string[];
+  /** Short area name used in SEO titles and structured data. */
+  area: string;
+  seoTitle: string;
+  seoDescription: string;
 };
 
 export const RESIDENCES: Residence[] = [
   {
     slug: "newton-court",
+    area: "Jagat Farm",
+    seoTitle: "Newton Court - PG in Jagat Farm, Greater Noida | Nestaliving",
+    seoDescription:
+      "Fully furnished co-living PG for boys & girls at Jagat Farm, Greater Noida. Housekeeping, WiFi and more at Nestaliving Newton Court. Book a visit.",
     name: "Nestaliving - Newton Court",
     tags: ["Independent", "Co-living", "Boys & Girls"],
     location: "Jagat Farm",
@@ -25,6 +33,10 @@ export const RESIDENCES: Residence[] = [
   },
   {
     slug: "tesla-house",
+    area: "Alpha 2",
+    seoTitle: "Tesla House - Boys PG in Alpha 2, Greater Noida | Nestaliving",
+    seoDescription:
+      "Fully furnished PG for boys at Alpha 2, Greater Noida. Housekeeping, WiFi and homely comfort at Nestaliving Tesla House. Book a visit today.",
     name: "Nestaliving - Tesla House",
     tags: ["Boys"],
     location: "Alpha 2",
@@ -38,6 +50,10 @@ export const RESIDENCES: Residence[] = [
   },
   {
     slug: "sarojini-house-alpha-1",
+    area: "Alpha 1",
+    seoTitle: "Sarojini House Alpha 1 - Girls PG, Greater Noida | Nestaliving",
+    seoDescription:
+      "Safe, fully furnished PG for girls at Alpha 1, Greater Noida. Housekeeping, WiFi and homely comfort at Nestaliving Sarojini House. Book a visit.",
     name: "Nestaliving - Sarojini House Alpha 1",
     tags: ["Girls"],
     location: "Sarojini House, Alpha 1",

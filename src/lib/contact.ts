@@ -10,3 +10,4 @@ export const PHONE_DISPLAY = "+91 92172 19747";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/nestaliving.official";
 export const INSTAGRAM_HANDLE = "@nestaliving.official";
+export const PHONE_E164 = `+${WHATSAPP_NUMBER}`;
